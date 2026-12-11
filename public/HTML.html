@@ -1702,7 +1702,7 @@ function update(dt){
     let best=null,bd=1e12;
     for(let i=0;i<run.foes.length;i++){const f=run.foes[i];if(f.entering&&!insideArena(f,-20))continue;const d=dist2(f.x,f.y,p.x,p.y);if(d<bd){bd=d;best=f;}}
     if(run.boss){const d=dist2(run.boss.x,run.boss.y,p.x,p.y);if(d<bd){bd=d;best=run.boss;}}
-    if(!best)for(let i=0;i<run.rocks.length;i++){const rk=run.rocks[i];const d=dist2(rk.x,rk.y,p.x,p.y);if(d<bd){bd=d;best=rk;}}
+    for(let i=0;i<run.rocks.length;i++){const rk=run.rocks[i];const d=dist2(rk.x,rk.y,p.x,p.y);if(d<bd){bd=d;best=rk;}}
     if(best)p.ang=Math.atan2(best.y-p.y,best.x-p.x);
     else if(dl>0.1)p.ang=Math.atan2(dy,dx);
   }
